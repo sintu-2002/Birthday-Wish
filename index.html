@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favourite Person ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #e9a9b9;
+  --rose: #bd788b;
+  --cream: #fff8f2;
+  --gold: #c8a77a;
+}
+
+body {
+  background: #fff8f4;
+  color: #76545e;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, #fff 0, transparent 35%),
+    radial-gradient(circle at 80% 70%, #f9dce3 0, transparent 40%),
+    linear-gradient(135deg,#fff9f5,#fce8ed,#fff5ec);
+}
+
+.glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #fff;
+  filter: blur(90px);
+  opacity: .8;
+  animation: pulse 5s infinite alternate;
+}
+
+.glow.one { top: 5%; left: 5%; }
+.glow.two { bottom: 5%; right: 5%; background: #f5c4d1; }
+
+@keyframes pulse {
+  from { transform: scale(.8); opacity: .4; }
+  to { transform: scale(1.3); opacity: .9; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.small-title {
+  letter-spacing: 5px;
+  font-size: 11px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 10vw, 85px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 25px 0;
+  color: #a9687c;
+}
+
+h1 span {
+  font-style: italic;
+  color: #d48da2;
+}
+
+.hero p {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #98747d;
+  line-height: 2;
+}
+
+.primary-btn {
+  margin-top: 35px;
+  padding: 15px 34px;
+  border: 1px solid #d9a5b2;
+  border-radius: 40px;
+  background: rgba(255,255,255,.6);
+  color: #a9687c;
+  letter-spacing: 1px;
+  transition: .4s;
+}
+
+.primary-btn:hover {
+  background: #d99bac;
+  color: white;
+  box-shadow: 0 10px 30px #d99bac55;
+  transform: translateY(-4px);
+}
+
+.heart-icon {
+  font-size: 35px;
+  display: block;
+  margin-top: 25px;
+  animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+section {
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 400;
+  color: #a9687c;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #a98b91;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+}
+
+.birthday {
+  background: #fffaf6;
+}
+
+.cake {
+  font-size: 85px;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.message-card {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 40px 30px;
+  background: white;
+  border: 1px solid #f2dce0;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px #bd788b12;
+  line-height: 2.1;
+  font-size: 14px;
+  color: #8b6972;
+}
+
+.message-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+  color: #b47588;
+  margin-bottom: 20px;
+}
+
+.memories {
+  background: linear-gradient(135deg,#fff1f3,#fffaf5);
+}
+
+.gallery {
+  max-width: 800px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+
+.photo {
+  height: 220px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#f8dce2,#fdf1e8);
+  border: 1px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  overflow: hidden;
+  transition: .4s;
+  box-shadow: 0 10px 25px #b4758815;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo:hover {
+  transform: translateY(-7px) rotate(-1deg);
+}
+
+.letter-section {
+  background: #fffaf6;
+}
+
+.letter {
+  max-width: 500px;
+  margin: auto;
+  padding: 45px 25px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 15px 50px #bd788b15;
+  border: 1px solid #f4e1e1;
+}
+
+.envelope {
+  font-size: 65px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.envelope:hover {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.letter-content {
+  display: none;
+  margin-top: 25px;
+  font-family: 'Playfair Display',serif;
+  font-size: 19px;
+  line-height: 1.9;
+  color: #a9687c;
+  animation: fadeUp 1s;
+}
+
+.surprise {
+  background: linear-gradient(135deg,#fce8ed,#fff8f2);
+}
+
+.surprise-text {
+  font-family: 'Playfair Display',serif;
+  font-size: 30px;
+  color: #b47588;
+  margin: 30px auto;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+footer {
+  background: #fffaf6;
+  padding: 35px;
+  font-family: 'Playfair Display',serif;
+  color: #b47588;
+  letter-spacing: 2px;
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 10;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:600px) {
+  .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .photo { height: 160px; }
+  section { padding: 70px 17px; }
+  .message-card { padding: 30px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<div class="hero" id="home">
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <div class="hero-content">
+    <div class="small-title">A little celebration of you</div>
+
+    <h1>Happy Birthday<br>
+      <span>My Love ♡</span>
+    </h1>
+
+    <p>
+      Today the world became a little more beautiful<br>
+      because someone as special as you was born.
+    </p>
+
+    <button class="primary-btn" onclick="startJourney()">
+      Open Your Surprise ♡
+    </button>
+
+    <span class="heart-icon">♡</span>
+  </div>
+</div>
+
+<!-- BIRTHDAY -->
+<section class="birthday" id="birthday">
+  <div class="small-title">Your special day</div>
+  <h2 class="section-title">A wish for you</h2>
+  <p class="section-subtitle">Make a wish, beautiful girl ✨</p>
+
+  <div class="cake">🎂</div>
+
+  <div class="message-card">
+    <h3>To My Favourite Person ♡</h3>
+
+    Happy Birthday, sweetheart! 🌷<br><br>
+
+    I hope your days are always filled with sunshine,
+    your heart with happiness and your life with
+    everything you have ever dreamed of.<br><br>
+
+    Thank you for being you. Your smile is one of
+    my favourite things in this world.<br><br>
+
+    No matter where life takes us, I hope I always
+    get to celebrate your beautiful existence.<br><br>
+
+    <b>Keep smiling, my princess. I love you! ♡</b>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="memories">
+  <div class="small-title">Little moments, big feelings</div>
+  <h2 class="section-title">Our Memories ♡</h2>
+  <p class="section-subtitle">Every picture tells a story</p>
+
+  <div class="gallery">
+    <div class="photo"> <img src="/photos/Photo 2.jpeg" alt="Our memory"></div>
+    <div class="photo"><img src="/photos/Photo 1.jpeg" alt="Our memory"></div>
+    <div class="photo"><img src="/photos/Photo 6.png" alt="Our memory"></div>
+    <div class="photo"><img src="/photos/Photo 5.png" alt="Our memory"></div>
+  </div>
+  <p style="margin-top:25px;font-size:12px;color:#a98b91">
+    Replace these boxes with your favourite photos together.
+  </p>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="letter-section">
+  <div class="small-title">Something from my heart</div>
+  <h2 class="section-title">A little love letter</h2>
+
+  <div class="letter">
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <p style="margin-top:12px;font-size:13px">
+      Tap the letter to open it
+    </p>
+
+    <div class="letter-content" id="letter">
+      My Dearest Love,<br><br>
+
+      If I could give you one thing in life,
+      I would give you the ability to see yourself
+      through my eyes. Only then would you realise
+      how incredibly special you are to me.<br><br>
+
+      You make ordinary days feel magical.
+      I wish to create a million more memories
+      with you.<br><br>
+
+      Forever yours,<br>
+      With all my love ❤️
+    </div>
+  </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section class="surprise">
+  <div class="small-title">One last thing</div>
+  <h2 class="section-title">Wait... There's More ♡</h2>
+
+  <p class="section-subtitle">
+    I saved one more little surprise just for you.
+  </p>
+
+  <button class="primary-btn" onclick="revealLove()">
+    One Last Surprise 🎁
+  </button>
+
+  <div id="finalMessage" class="hidden">
+    <div class="surprise-text">
+      You are my favourite notification,<br>
+      my happiest thought,<br>
+      and my most beautiful feeling.<br><br>
+
+      I don't need a perfect world.<br>
+      I just need you in mine. ❤️ <br>
+      I Love You Baccha!
+    </div>
+
+    <div style="font-size:45px">🌹💗🌷</div>
+  </div>
+</section>
+
+<footer>
+  Made with endless love ♡
+  <br><br>
+  Forever & Always ❤️
+</footer>
+
+<script>
+
+// Smooth birthday journey
+function startJourney() {
+  document.getElementById("birthday").scrollIntoView({
+    behavior: "smooth"
+  });
+  petals();
+}
+
+// Open love letter
+function openLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display =
+    letter.style.display === "block" ? "none" : "block";
+}
+
+// Final surprise
+function revealLove() {
+  document.getElementById("finalMessage").classList.remove("hidden");
+  petals();
+  document.getElementById("finalMessage").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+// Falling flower petals
+function petals() {
+  const flowers = ["🌸","🌷","♡","✨","💗"];
+
+  for(let i=0;i<35;i++) {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+    p.style.left = Math.random()*100+"vw";
+    p.style.fontSize = (14+Math.random()*20)+"px";
+    p.style.animationDuration = (4+Math.random()*5)+"s";
+
+    document.body.appendChild(p);
+
+    setTimeout(()=>p.remove(),9000);
+  }
+}
+
+// Subtle ambient petals
+setInterval(()=>{
+  if(Math.random() > .4) petalsSmall();
+},2500);
+
+function petalsSmall() {
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.innerHTML = "♡";
+  p.style.left = Math.random()*100+"vw";
+  p.style.fontSize = "16px";
+  p.style.animationDuration = "8s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),8500);
+}
+
+</script>
+</body>
+</html>
